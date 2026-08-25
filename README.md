@@ -6,11 +6,22 @@ Personal finance dashboard for recurring SaaS and streaming subscriptions. The R
 
 - Frontend: React + TypeScript + Vite
 - Backend: FastAPI + SQLAlchemy + Pydantic
-- Database: SQLite (`backend/subscriptions.db`)
+- Database: **PostgreSQL 16** (Docker)
 
 ## Run locally
 
-### Backend
+### 1. PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+This starts Postgres on `localhost:5432` with:
+
+- user / password: `subscription` / `subscription`
+- database: `subscription_tracker`
+
+### 2. Backend
 
 ```bash
 cd backend
@@ -24,7 +35,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 4000
 API: `http://localhost:4000`  
 Docs: `http://localhost:4000/docs`
 
-### Frontend
+### 3. Frontend
 
 ```bash
 cd frontend
@@ -39,7 +50,7 @@ App: `http://localhost:5173`
 
 | Method | Path | Role |
 | --- | --- | --- |
-| GET | `/api/health` | Liveness |
+| GET | `/api/health` | Liveness + database ping |
 | GET | `/api/dashboard` | Subscriptions plus burn rate and upcoming renewal count |
 | POST | `/api/subscriptions` | Create a subscription |
 | PATCH | `/api/subscriptions/{id}` | Set `ACTIVE` or `PAUSED` |
