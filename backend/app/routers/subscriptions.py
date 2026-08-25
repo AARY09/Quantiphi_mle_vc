@@ -13,11 +13,6 @@ from app.services.subscription_service import (
 router = APIRouter()
 
 
-@router.get("/health")
-def health():
-    return {"status": "ok"}
-
-
 @router.get("/dashboard", response_model=DashboardResponse)
 def get_dashboard(db: Session = Depends(get_db)):
     return build_dashboard(db)
