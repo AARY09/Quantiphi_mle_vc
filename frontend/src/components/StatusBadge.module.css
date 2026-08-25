@@ -1,0 +1,25 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.22rem 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.active {
+  background: #e4f0e4;
+  color: #215c38;
+}
+
+.soon {
+  background: #ffe7b8;
+  color: #7a4d00;
+  box-shadow: inset 0 0 0 1px #e2b25a;
+}
+
+.paused {
+  background: #ece8e2;
+  color: #6b655c;
+}
