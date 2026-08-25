@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    database_url: str = "sqlite:///./subscriptions.db"
+    database_url: str = "postgresql+psycopg://subscription:subscription@localhost:5432/subscription_tracker"
     cors_origins: str = "http://localhost:5173"
     host: str = "0.0.0.0"
     port: int = 4000
